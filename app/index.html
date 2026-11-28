@@ -5,148 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DealHound — Real Black Friday &amp; Cyber Monday Deals 2026</title>
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0f1115; color: #f2f3f5; }
-a { color: #7dd3fc; }
-header { background: #111827; border-bottom: 3px solid #f59e0b; padding: 18px 20px; }
-header h1 { margin: 0; font-size: 28px; }
-header h1 span { color: #f59e0b; }
-header p { margin: 6px 0 0; color: #9ca3af; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: #1f2937; }
-nav a { color: #e5e7eb; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: #374151; font-size: 14px; }
-nav a.active { background: #f59e0b; color: #111827; font-weight: 700; }
-main { max-width: 1100px; margin: 0 auto; padding: 20px; }
-.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
-.controls input, .controls select { padding: 10px 12px; border-radius: 8px; border: 1px solid #374151; background: #1f2937; color: #f2f3f5; font-size: 15px; }
-.controls input { flex: 1; min-width: 220px; }
-.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.stat { background: #1f2937; border-radius: 10px; padding: 12px 16px; }
-.stat b { font-size: 22px; color: #f59e0b; }
-.stat span { display: block; color: #9ca3af; font-size: 13px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-.card { background: #1f2937; border-radius: 12px; padding: 16px; border: 1px solid #374151; }
-.card h3 { margin: 0 0 6px; font-size: 17px; }
-.card h3 a { color: #f2f3f5; text-decoration: none; }
-.meta { color: #9ca3af; font-size: 13px; margin-bottom: 8px; }
-.price { font-size: 24px; font-weight: 800; color: #34d399; }
-.was { color: #9ca3af; text-decoration: line-through; margin-left: 8px; font-size: 15px; }
-.off { display: inline-block; background: #dc2626; color: #fff; border-radius: 6px; padding: 2px 8px; font-weight: 700; margin-left: 8px; font-size: 14px; }
-.signal { display: inline-block; margin-top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-.real { background: #065f46; color: #a7f3d0; }
-.good { background: #78350f; color: #fde68a; }
-.meh { background: #374151; color: #d1d5db; }
-.checked { color: #9ca3af; font-size: 12px; margin-top: 10px; }
-.detail { background: #1f2937; border-radius: 12px; padding: 24px; }
-.detail h2 { margin-top: 0; }
-.btn { display: inline-block; background: #f59e0b; color: #111827; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; margin-top: 12px; }
-footer { max-width: 1100px; margin: 0 auto; padding: 20px; color: #9ca3af; font-size: 13px; }
-.howto { background: #1f2937; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px; }
-.howto h2 { margin: 0 0 8px; font-size: 18px; }
-@media (max-width: 600px) { header h1 { font-size: 22px; } .price { font-size: 20px; } }
+:root { --bg:#0b0e13; --panel:#171e28; --line:#2a3341; --ink:#f4f6f8; --dim:#9aa5b1; --amber:#f5a623; --green:#34d399; --red:#e5484d; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+a { color:#8ecbff; }
+.top { background:#101623; border-bottom:4px solid var(--amber); padding:20px 22px; }
+.top h1 { margin:0; font-size:30px; letter-spacing:-.5px; }
+.top h1 em { font-style:normal; color:var(--amber); }
+.top p { margin:8px 0 0; color:var(--dim); max-width:880px; line-height:1.5; }
+.pills { display:flex; flex-wrap:wrap; gap:8px; padding:14px 22px; background:#131a26; }
+.pills a { color:var(--ink); text-decoration:none; background:#2b3648; padding:7px 14px; border-radius:999px; font-size:14px; }
+.pills a.on { background:var(--amber); color:#141414; font-weight:700; }
+.wrap { max-width:1120px; margin:0 auto; padding:20px 22px; }
+.bar { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 16px; }
+.bar input, .bar select { padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:var(--panel); color:var(--ink); font-size:15px; }
+.bar input { flex:1; min-width:220px; }
+.kpis { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 18px; }
+.kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 18px; min-width:130px; }
+.kpi b { display:block; font-size:24px; color:var(--amber); }
+.kpi span { color:var(--dim); font-size:13px; }
+.guide { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin:0 0 18px; line-height:1.55; }
+.guide h2 { margin:0 0 6px; font-size:18px; }
+.guide p { margin:0; color:#c8d0da; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:14px; }
+.tile { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px; }
+.tile h3 { margin:0 0 6px; font-size:17px; line-height:1.35; }
+.tile h3 a { color:var(--ink); text-decoration:none; }
+.sub { color:var(--dim); font-size:13px; margin-bottom:10px; }
+.now { font-size:25px; font-weight:800; color:var(--green); }
+.then { color:var(--dim); text-decoration:line-through; margin-left:8px; font-size:15px; }
+.pct { display:inline-block; background:var(--red); color:#fff; border-radius:6px; padding:2px 8px; font-weight:700; font-size:14px; margin-left:8px; }
+.tag { display:inline-block; margin-top:10px; padding:4px 11px; border-radius:999px; font-size:13px; font-weight:700; }
+.tag.hot { background:#064e3b; color:#a7f3d0; }
+.tag.ok { background:#7c2d12; color:#fed7aa; }
+.tag.low { background:#374151; color:#d1d5db; }
+.when { color:var(--dim); font-size:12px; margin-top:10px; line-height:1.5; }
+.sheet { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:24px; }
+.sheet h2 { margin:0 0 6px; }
+.cta { display:inline-block; background:var(--amber); color:#141414; font-weight:700; padding:11px 20px; border-radius:9px; text-decoration:none; margin:14px 10px 0 0; }
+.cta.ghost { background:#374151; color:var(--ink); }
+footer { max-width:1120px; margin:0 auto; padding:20px 22px 32px; color:var(--dim); font-size:13px; line-height:1.6; }
+@media (max-width:600px) { .top h1 { font-size:22px; } .now { font-size:21px; } .bar input { min-width:100%; } }
 </style>
 </head>
 <body>
-<!-- rebuilt 2026-11-28 -->
-<header>
-<h1>Deal<span>Hound</span> — Black Friday 2026</h1>
+<div class="top">
+<h1>Deal<em>Hound</em> — Black Friday 2026</h1>
 <p>Real Black Friday &amp; Cyber Monday deals, checked 27 November 2026. Every deal shows its store, sale price, usual price and check time — with a signal that says whether it is really a deal.</p>
-</header>
-<nav id="cats"></nav>
-<main id="app"></main>
-<footer>Prices checked 27 Nov 2026 from retailer deal pages and deal-site reports (The Shortcut, TradingView/Benzinga, BeeBulletin). Prices change — check the live listing before you buy. DealHound is an independent deal finder, not affiliated with any store. Black Friday: Fri 27 Nov 2026. Cyber Monday: Mon 30 Nov 2026.</footer>
+</div>
+<nav class="pills" id="cats"></nav>
+<div class="wrap" id="view"></div>
+<footer>Prices checked 27 Nov 2026 from retailer deal pages and deal-site reports (The Shortcut, TradingView/Benzinga, BeeBulletin). Prices change — check the live listing before you buy. DealHound is an independent deal finder, not affiliated with any store. Black Friday: Friday 27 November 2026. Cyber Monday: Monday 30 November 2026.</footer>
 <script>
 var DEALS = [
-{id:"tcc65", name:"TCL 65-inch 4K UHD HDR Smart TV with Fire TV (2026)", store:"Best Buy", cat:"TVs", price:229.99, was:469.99, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"$240 off. Best TV doorbuster of the weekend."},
-{id:"his98", name:"Hisense 98-inch QD5 4K TV (2026)", store:"Best Buy", cat:"TVs", price:799.99, was:2499.99, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"68% off a giant 98-inch set."},
-{id:"lgc6", name:"LG 65-inch C6 OLED TV", store:"Best Buy", cat:"TVs", price:1399.99, was:2699.99, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"48% off a 2026 OLED."},
-{id:"his65w", name:"Hisense 65-inch H5R1 4K Roku TV", store:"Walmart", cat:"TVs", price:228, was:398, link:"https://www.walmart.com", checked:"27 Nov 2026, 15:00 WIB", note:"Cheapest big-screen TV of the sale."},
-{id:"tcl55", name:"TCL 55-inch 4K Roku TV", store:"Walmart", cat:"TVs", price:168, was:298, link:"https://www.walmart.com", checked:"27 Nov 2026, 15:00 WIB", note:"Budget 55-inch, 44% off."},
-{id:"app3", name:"Apple AirPods Pro 3", store:"Amazon", cat:"Audio", price:149, was:249, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"$100 off at Amazon, Walmart, Best Buy and Target alike."},
-{id:"sonyxm5", name:"Sony WH-1000XM5 noise-cancelling headphones", store:"Best Buy", cat:"Audio", price:169.99, was:398, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"57% off Sony's flagship ANC headphones."},
-{id:"beatspro", name:"Beats Studio Pro headphones", store:"Walmart", cat:"Audio", price:99, was:299, link:"https://www.walmart.com", checked:"27 Nov 2026, 15:00 WIB", note:"67% off — the deepest headphone cut."},
-{id:"beatssolo", name:"Beats Solo 4 headphones", store:"Target", cat:"Audio", price:79.99, was:199.99, link:"https://www.target.com", checked:"27 Nov 2026, 15:00 WIB", note:"60% off at Target."},
-{id:"s26u", name:"Samsung Galaxy S26 Ultra 256GB", store:"Amazon", cat:"Phones", price:949.99, was:1399.99, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"$450 off Samsung's 2026 flagship."},
-{id:"s26fe", name:"Samsung Galaxy S26 FE", store:"Best Buy", cat:"Phones", price:499.99, was:699.99, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"$200 off the Fan Edition."},
-{id:"iphoneair", name:"Apple iPhone Air", store:"Best Buy", cat:"Phones", price:799, was:1099, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"$300 off Apple's thinnest iPhone."},
-{id:"mba13", name:"Apple MacBook Air 13-inch, M5", store:"Amazon", cat:"Laptops", price:1049, was:1299, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"$250 off the 2026 MacBook Air."},
-{id:"mbneo", name:"Apple MacBook Neo 256GB", store:"Amazon", cat:"Laptops", price:599.99, was:699, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"Cheapest new MacBook of the sale."},
-{id:"hpomni", name:"HP OmniBook 5 14-inch OLED touchscreen laptop", store:"Best Buy", cat:"Laptops", price:449.99, was:799.99, link:"https://www.bestbuy.com", checked:"27 Nov 2026, 15:00 WIB", note:"$350 off an OLED laptop."},
-{id:"ipad16", name:"Apple iPad (A16)", store:"Target", cat:"Tablets", price:379.99, was:449.99, link:"https://www.target.com", checked:"27 Nov 2026, 15:00 WIB", note:"From $379.99 at Target."},
-{id:"sw2", name:"Nintendo Switch 2 + Mario Kart World bundle", store:"Walmart", cat:"Gaming", price:499, was:549.99, link:"https://www.walmart.com", checked:"27 Nov 2026, 15:00 WIB", note:"Best gaming deal of the weekend, through 5 Dec."},
-{id:"quest3s", name:"Meta Quest 3S 128GB", store:"Walmart", cat:"Gaming", price:297, was:349.99, link:"https://www.walmart.com", checked:"27 Nov 2026, 15:00 WIB", note:"$53 off the entry VR headset."},
-{id:"fire4k", name:"Amazon Fire TV Stick 4K", store:"Amazon", cat:"Streaming", price:19.99, was:59.99, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"67% off — the cheapest deal on the page."},
-{id:"echost", name:"Amazon Echo Studio", store:"Amazon", cat:"Smart Home", price:159.99, was:219.99, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"$60 off Amazon's big smart speaker."},
-{id:"ryz9800", name:"AMD Ryzen 7 9800X3D CPU", store:"Amazon", cat:"PC Parts", price:400, was:479, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"Lowest in 90 days, $44 below the 90-day average."},
-{id:"ssd9100", name:"Samsung 9100 PRO 2TB Gen5 SSD", store:"Newegg", cat:"PC Parts", price:349.99, was:679.97, link:"https://www.newegg.com", checked:"27 Nov 2026, 15:00 WIB", note:"49% off a 14,700 MB/s Gen5 drive."},
-{id:"kindle", name:"Amazon Kindle Paperwhite", store:"Target", cat:"Tablets", price:129.99, was:199.99, link:"https://www.target.com", checked:"27 Nov 2026, 15:00 WIB", note:"$70 off the e-reader."},
-{id:"ninja", name:"Ninja Kitchen System with BlendSense", store:"Amazon", cat:"Home", price:179, was:249, link:"https://www.amazon.com", checked:"27 Nov 2026, 15:00 WIB", note:"$70 off the blender system."}
+{n:"TCL 65-inch 4K UHD HDR Smart TV with Fire TV (2026)", s:"Best Buy", c:"TVs", p:229.99, w:469.99, u:"https://www.bestbuy.com", t:"$240 off. Best TV doorbuster of the weekend."},
+{n:"Hisense 98-inch QD5 4K TV (2026)", s:"Best Buy", c:"TVs", p:799.99, w:2499.99, u:"https://www.bestbuy.com", t:"68% off a giant 98-inch set."},
+{n:"LG 65-inch C6 OLED TV", s:"Best Buy", c:"TVs", p:1399.99, w:2699.99, u:"https://www.bestbuy.com", t:"48% off a 2026 OLED."},
+{n:"Hisense 65-inch H5R1 4K Roku TV", s:"Walmart", c:"TVs", p:228, w:398, u:"https://www.walmart.com", t:"Cheapest big-screen TV of the sale."},
+{n:"TCL 55-inch 4K Roku TV", s:"Walmart", c:"TVs", p:168, w:298, u:"https://www.walmart.com", t:"Budget 55-inch, 44% off."},
+{n:"Apple AirPods Pro 3", s:"Amazon", c:"Audio", p:149, w:249, u:"https://www.amazon.com", t:"$100 off at Amazon, Walmart, Best Buy and Target alike."},
+{n:"Sony WH-1000XM5 noise-cancelling headphones", s:"Best Buy", c:"Audio", p:169.99, w:398, u:"https://www.bestbuy.com", t:"57% off Sony's flagship ANC headphones."},
+{n:"Beats Studio Pro headphones", s:"Walmart", c:"Audio", p:99, w:299, u:"https://www.walmart.com", t:"67% off — the deepest headphone cut."},
+{n:"Beats Solo 4 headphones", s:"Target", c:"Audio", p:79.99, w:199.99, u:"https://www.target.com", t:"60% off at Target."},
+{n:"Samsung Galaxy S26 Ultra 256GB", s:"Amazon", c:"Phones", p:949.99, w:1399.99, u:"https://www.amazon.com", t:"$450 off Samsung's 2026 flagship."},
+{n:"Samsung Galaxy S26 FE", s:"Best Buy", c:"Phones", p:499.99, w:699.99, u:"https://www.bestbuy.com", t:"$200 off the Fan Edition."},
+{n:"Apple iPhone Air", s:"Best Buy", c:"Phones", p:799, w:1099, u:"https://www.bestbuy.com", t:"$300 off Apple's thinnest iPhone."},
+{n:"Apple MacBook Air 13-inch, M5", s:"Amazon", c:"Laptops", p:1049, w:1299, u:"https://www.amazon.com", t:"$250 off the 2026 MacBook Air."},
+{n:"Apple MacBook Neo 256GB", s:"Amazon", c:"Laptops", p:599.99, w:699, u:"https://www.amazon.com", t:"Cheapest new MacBook of the sale."},
+{n:"HP OmniBook 5 14-inch OLED touchscreen laptop", s:"Best Buy", c:"Laptops", p:449.99, w:799.99, u:"https://www.bestbuy.com", t:"$350 off an OLED laptop."},
+{n:"Apple iPad (A16)", s:"Target", c:"Tablets", p:379.99, w:449.99, u:"https://www.target.com", t:"From $379.99 at Target."},
+{n:"Nintendo Switch 2 + Mario Kart World bundle", s:"Walmart", c:"Gaming", p:499, w:549.99, u:"https://www.walmart.com", t:"Best gaming deal of the weekend, through 5 Dec."},
+{n:"Meta Quest 3S 128GB", s:"Walmart", c:"Gaming", p:297, w:349.99, u:"https://www.walmart.com", t:"$53 off the entry VR headset."},
+{n:"Amazon Fire TV Stick 4K", s:"Amazon", c:"Streaming", p:19.99, w:59.99, u:"https://www.amazon.com", t:"67% off — the cheapest deal on the page."},
+{n:"Amazon Echo Studio", s:"Amazon", c:"Smart Home", p:159.99, w:219.99, u:"https://www.amazon.com", t:"$60 off Amazon's big smart speaker."},
+{n:"AMD Ryzen 7 9800X3D CPU", s:"Amazon", c:"PC Parts", p:400, w:479, u:"https://www.amazon.com", t:"Lowest in 90 days, $44 below the 90-day average."},
+{n:"Samsung 9100 PRO 2TB Gen5 SSD", s:"Newegg", c:"PC Parts", p:349.99, w:679.97, u:"https://www.newegg.com", t:"49% off a 14,700 MB/s Gen5 drive."},
+{n:"Amazon Kindle Paperwhite", s:"Target", c:"Tablets", p:129.99, w:199.99, u:"https://www.target.com", t:"$70 off the e-reader."},
+{n:"Ninja Kitchen System with BlendSense", s:"Amazon", c:"Home", p:179, w:249, u:"https://www.amazon.com", t:"$70 off the blender system."}
 ];
-function off(d){ return Math.round((1 - d.price / d.was) * 100); }
-function signal(d){ var o = off(d); if (o >= 40) return ["real","REAL DEAL — " + o + "% off"]; if (o >= 20) return ["good","GOOD DEAL — " + o + "% off"]; return ["meh","SMALL CUT — " + o + "% off"]; }
-function money(n){ return "$" + n.toFixed(2).replace(/\.00$/, ""); }
+DEALS.forEach(function(d, i){ d.id = "d" + i; });
 var CATS = ["All","TVs","Audio","Phones","Laptops","Tablets","Gaming","Streaming","Smart Home","PC Parts","Home"];
 var STORES = ["All stores","Amazon","Best Buy","Walmart","Target","Newegg"];
-function card(d){
-  var s = signal(d);
-  return '<article class="card"><h3><a href="#/deal/' + d.id + '">' + d.name + '</a></h3>' +
-  '<div class="meta">' + d.store + ' · ' + d.cat + '</div>' +
-  '<div><span class="price">' + money(d.price) + '</span><span class="was">' + money(d.was) + '</span><span class="off">-' + off(d) + '%</span></div>' +
-  '<div><span class="signal ' + s[0] + '">' + s[1] + '</span></div>' +
-  '<div class="checked">Checked ' + d.checked + ' · <a href="' + d.link + '" target="_blank" rel="noopener">View at ' + d.store + '</a></div></article>';
+var state = { q:"", store:"All stores", min:0, sort:"biggest" };
+function cut(d){ return Math.round((1 - d.p / d.w) * 100); }
+function badge(d){
+  var o = cut(d);
+  if (o >= 40) return '<span class="tag hot">REAL DEAL — ' + o + '% off</span>';
+  if (o >= 20) return '<span class="tag ok">GOOD DEAL — ' + o + '% off</span>';
+  return '<span class="tag low">SMALL CUT — ' + o + '% off</span>';
 }
-function render(){
+function price(n){ return "$" + n.toFixed(2).replace(/\.00$/, ""); }
+function tile(d){
+  return '<article class="tile"><h3><a href="#/deal/' + d.id + '">' + d.n + '</a></h3>' +
+  '<div class="sub">' + d.s + ' · ' + d.c + '</div>' +
+  '<div><span class="now">' + price(d.p) + '</span><span class="then">' + price(d.w) + '</span><span class="pct">-' + cut(d) + '%</span></div>' +
+  '<div>' + badge(d) + '</div>' +
+  '<div class="when">Checked 27 Nov 2026, 15:00 WIB · <a href="' + d.u + '" target="_blank" rel="noopener">View at ' + d.s + '</a></div></article>';
+}
+function show(){
   var hash = location.hash || "#/";
   var nav = document.getElementById("cats");
-  nav.innerHTML = CATS.map(function(c){
-    var h = c === "All" ? "#/" : "#/cat/" + encodeURIComponent(c);
-    return '<a href="' + h + '" class="' + ((hash === h || (c === "All" && hash === "#/")) ? "active" : "") + '">' + c + '</a>';
-  }).join("");
-  var el = document.getElementById("app");
-  if (hash.indexOf("#/deal/") === 0){
-    var d = null; DEALS.forEach(function(x){ if (x.id === hash.slice(7)) d = x; });
-    if (!d){ el.innerHTML = "<p>Deal not found. <a href='#/'>Back to all deals</a></p>"; return; }
-    var s = signal(d);
-    el.innerHTML = '<div class="detail"><h2>' + d.name + '</h2><div class="meta">' + d.store + ' · ' + d.cat + '</div>' +
-    '<div><span class="price">' + money(d.price) + '</span><span class="was">' + money(d.was) + '</span><span class="off">-' + off(d) + '%</span></div>' +
-    '<p><span class="signal ' + s[0] + '">' + s[1] + '</span></p><p>' + d.note + '</p>' +
-    '<p class="checked">Price checked ' + d.checked + '. Usual price is the retailer list price before the sale.</p>' +
-    '<a class="btn" href="' + d.link + '" target="_blank" rel="noopener">Buy at ' + d.store + '</a> <a class="btn" style="background:#374151;color:#f2f3f5" href="#/">Back to all deals</a></div>';
-    return;
-  }
   var cat = "All";
   if (hash.indexOf("#/cat/") === 0) cat = decodeURIComponent(hash.slice(6));
-  var q = (window._q || "").toLowerCase();
-  var store = window._store || "All stores";
-  var minOff = window._minOff || 0;
+  nav.innerHTML = CATS.map(function(c){
+    var href = c === "All" ? "#/" : "#/cat/" + encodeURIComponent(c);
+    return '<a href="' + href + '" class="' + (c === cat ? "on" : "") + '">' + c + '</a>';
+  }).join("");
+  var view = document.getElementById("view");
+  if (hash.indexOf("#/deal/") === 0){
+    var d = null;
+    DEALS.forEach(function(x){ if (x.id === hash.slice(7)) d = x; });
+    if (!d){ view.innerHTML = '<p>Deal not found. <a href="#/">Back to all deals</a></p>'; return; }
+    view.innerHTML = '<div class="sheet"><h2>' + d.n + '</h2><div class="sub">' + d.s + ' · ' + d.c + '</div>' +
+    '<div><span class="now">' + price(d.p) + '</span><span class="then">' + price(d.w) + '</span><span class="pct">-' + cut(d) + '%</span></div>' +
+    '<div>' + badge(d) + '</div><p>' + d.t + '</p>' +
+    '<p class="when">Price checked 27 Nov 2026, 15:00 WIB. Usual price is the retailer list price before the sale.</p>' +
+    '<a class="cta" href="' + d.u + '" target="_blank" rel="noopener">Buy at ' + d.s + '</a><a class="cta ghost" href="#/">Back to all deals</a></div>';
+    return;
+  }
+  var q = state.q.toLowerCase();
   var list = DEALS.filter(function(d){
-    return (cat === "All" || d.cat === cat) && (store === "All stores" || d.store === store) &&
-      off(d) >= minOff && (!q || d.name.toLowerCase().indexOf(q) >= 0 || d.store.toLowerCase().indexOf(q) >= 0);
+    return (cat === "All" || d.c === cat) && (state.store === "All stores" || d.s === state.store) &&
+      cut(d) >= state.min && (!q || d.n.toLowerCase().indexOf(q) >= 0 || d.s.toLowerCase().indexOf(q) >= 0);
   });
-  if (window._sort === "biggest") list.sort(function(a,b){ return off(b) - off(a); });
-  else if (window._sort === "cheapest") list.sort(function(a,b){ return a.price - b.price; });
-  var best = DEALS.slice().sort(function(a,b){ return off(b) - off(a); })[0];
-  var avg = Math.round(DEALS.reduce(function(s,d){ return s + off(d); }, 0) / DEALS.length);
-  el.innerHTML = '<div class="howto"><h2>How to spot a real deal</h2><p>DealHound compares the sale price with the usual price. 40% off or more is a <b>REAL DEAL</b>, 20–39% is a <b>GOOD DEAL</b>, under 20% is a small cut. Biggest cut right now: <b>' + best.name + ' — ' + off(best) + '% off at ' + best.store + '</b>.</p></div>' +
-  '<div class="controls"><input id="q" type="search" placeholder="Search deals, stores…" value="' + (window._q || "") + '">' +
-  '<select id="store">' + STORES.map(function(s){ return '<option' + (store === s ? " selected" : "") + '>' + s + '</option>'; }).join("") + '</select>' +
-  '<select id="minoff"><option value="0">Any discount</option><option value="20"' + (minOff === 20 ? " selected" : "") + '>20% off or more</option><option value="40"' + (minOff === 40 ? " selected" : "") + '>40% off or more</option></select>' +
-  '<select id="sort"><option value="biggest">Biggest discount first</option><option value="cheapest"' + (window._sort === "cheapest" ? " selected" : "") + '>Cheapest first</option></select></div>' +
-  '<div class="stats"><div class="stat"><b>' + DEALS.length + '</b><span>deals checked</span></div><div class="stat"><b>' + avg + '%</b><span>average discount</span></div><div class="stat"><b>' + list.length + '</b><span>shown now</span></div><div class="stat"><b>27 Nov</b><span>checked today</span></div></div>' +
-  (list.length ? '<div class="grid">' + list.map(card).join("") + '</div>' : '<p>No deals match those filters. <a href="#/">Clear filters</a></p>');
-  document.getElementById("q").addEventListener("input", function(e){ window._q = e.target.value; renderListOnly(); });
-  document.getElementById("store").addEventListener("change", function(e){ window._store = e.target.value; render(); });
-  document.getElementById("minoff").addEventListener("change", function(e){ window._minOff = parseInt(e.target.value, 10); render(); });
-  document.getElementById("sort").addEventListener("change", function(e){ window._sort = e.target.value; render(); });
+  if (state.sort === "biggest") list.sort(function(a, b){ return cut(b) - cut(a); });
+  else list.sort(function(a, b){ return a.p - b.p; });
+  var best = DEALS.slice().sort(function(a, b){ return cut(b) - cut(a); })[0];
+  var avg = Math.round(DEALS.reduce(function(s, d){ return s + cut(d); }, 0) / DEALS.length);
+  view.innerHTML = '<div class="guide"><h2>How to spot a real deal</h2><p>DealHound compares the sale price with the usual price. 40% off or more is a <b>REAL DEAL</b>, 20–39% is a <b>GOOD DEAL</b>, under 20% is a small cut. Biggest cut right now: <b>' + best.n + ' — ' + cut(best) + '% off at ' + best.s + '</b>.</p></div>' +
+  '<div class="bar"><input id="q" type="search" placeholder="Search deals, stores…" value="' + state.q + '">' +
+  '<select id="store">' + STORES.map(function(s){ return '<option' + (state.store === s ? ' selected' : '') + '>' + s + '</option>'; }).join("") + '</select>' +
+  '<select id="minoff"><option value="0">Any discount</option><option value="20"' + (state.min === 20 ? ' selected' : '') + '>20% off or more</option><option value="40"' + (state.min === 40 ? ' selected' : '') + '>40% off or more</option></select>' +
+  '<select id="sort"><option value="biggest">Biggest discount first</option><option value="cheapest"' + (state.sort === "cheapest" ? ' selected' : '') + '>Cheapest first</option></select></div>' +
+  '<div class="kpis"><div class="kpi"><b>' + DEALS.length + '</b><span>deals checked</span></div><div class="kpi"><b>' + avg + '%</b><span>average discount</span></div><div class="kpi"><b>' + list.length + '</b><span>shown now</span></div><div class="kpi"><b>27 Nov</b><span>checked today</span></div></div>' +
+  (list.length ? '<div class="tiles">' + list.map(tile).join("") + '</div>' : '<p>No deals match those filters. <a href="#/">Clear filters</a></p>');
+  document.getElementById("q").addEventListener("input", function(e){
+    state.q = e.target.value;
+    var qq = state.q.toLowerCase();
+    var grid = document.querySelector(".tiles");
+    if (grid) grid.innerHTML = DEALS.filter(function(d){ return !qq || d.n.toLowerCase().indexOf(qq) >= 0 || d.s.toLowerCase().indexOf(qq) >= 0; }).map(tile).join("");
+  });
+  document.getElementById("store").addEventListener("change", function(e){ state.store = e.target.value; show(); });
+  document.getElementById("minoff").addEventListener("change", function(e){ state.min = parseInt(e.target.value, 10); show(); });
+  document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; show(); });
 }
-function renderListOnly(){
-  var q = (window._q || "").toLowerCase();
-  var grid = document.querySelector(".grid");
-  if (!grid) return;
-  var list = DEALS.filter(function(d){ return !q || d.name.toLowerCase().indexOf(q) >= 0 || d.store.toLowerCase().indexOf(q) >= 0; });
-  grid.innerHTML = list.map(card).join("");
-}
-window.addEventListener("hashchange", render);
-render();
-</script>
+window.addEventListener("hashchange", show);
+show();</script>
 </body>
 </html>
